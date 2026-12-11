@@ -1,0 +1,25 @@
+name: gogo_dify_customer_service
+title: GoGo Dify customer service
+description: Run GoGo customer service through Dify on the WeChat official account, answering only from live package data.
+category: Travel and local plans
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-655c7990
+  - assistant-msg-e8be1401
+  - assistant-msg-145f128b
+  - assistant-msg-ddf4fe54
+  - assistant-msg-be5b8f7f
+  - assistant-msg-9cc53721
+  - assistant-msg-bde07224
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Every Dify publish is followed by a full corpus API test on the published version, and follow ups keep the current hotel, multi room totals multiply, comparisons send both cards, and room type only utterances ask which hotel.
+    window_days: 30
+  rationale: Versions 48 to 53 fixed a room type only misclassification that needed a code node guard beyond the prompt, a real case replay that exposed multi room totals, single card comparisons, and lost follow up context from missing session variable write back, plus handoff lock narrowing, message id dedup, chronological alternative dates, and the concise answer only asked rule. The current skill covers the corpus and the published version test but does not carry these verified rules, so the next fix would rediscover them. This update adds the rules to the managed skill in the sections that already govern reply rules, logic fixes, and pause resume.
+  needs_review: false
+  review_after: 2027-01-02T05:22:33.399565+00:00
+  reviewed_at: 2026-12-03T05:22:33.399565+00:00
+  run_id: sirun_94f57cb787dc4bc1811e6a0a4337e913

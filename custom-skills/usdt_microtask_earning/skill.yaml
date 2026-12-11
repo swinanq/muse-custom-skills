@@ -1,0 +1,22 @@
+name: usdt_microtask_earning
+title: Earn USDT on microtask platforms
+description: Earn USDT through microtask and gig platforms and move it to the exchange only on a verified payout chain.
+category: Finance
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 4c0b8833-493f-4e4a-b439-f0358e08083e
+  - 3727ec45-36eb-4a8d-b74f-ed0dcc2d61e1
+  - af08eef2-b995-4ae1-ad6c-62d51e44f884
+  - scheduler_job:microworker-daily-simple-tasks
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, Microworker daily runs do not retry login after the Google entry disappears from the login page or after the scheduler pauses the job for a user-only action, and instead report the Forgot password handoff once and wait for the user reset, with a window containing no such run treated as inconclusive rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: 'The 2026-11-15 window shows the Microworker daily run failing again on login: the login page no longer showed the Google entry the account was registered with, the Google-registered account likely never had a password, and the scheduler paused the job twice (4c0b8833-493f-4e4a-b439-f0358e08083e and 3727ec45-36eb-4a8d-b74f-ed0dcc2d61e1) because the site needs an action only the user can take. The managed usdt_microtask_earning skill already stops after two failed logins in one run, but it does not cover a vanished login method or a scheduler-paused run, so daily runs kept hitting the same blocked login. This update adds that specific stop rule and the one-time Forgot password handoff. No other proposal is made: the salefeet catalogue work is still in progress with unsettled pricing and is already recorded in memory, DesignCrowd closure is a single platform event already recorded and removed from targets, and the lyric-cut skill had no new failure in this window.'
+  review_after: 2026-12-15T05:25:30.256970+00:00
+  reviewed_at: 2026-11-15T05:25:30.256970+00:00
+  run_id: sirun_965a619d646b436bacd1a397f670e963

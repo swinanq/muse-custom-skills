@@ -1,0 +1,28 @@
+name: lyric_cut_song_music_video
+title: Lyric cut song music video
+description: Build a short vertical song music video cut to a user named lyric span with verified frames.
+category: Media
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - f1ced5ac
+  - '91300225'
+  - 1272f661
+  - ae7b5da4
+  - 55ebad41
+  - 909ab8a5
+  - 2c6b1c52
+  - mv_jason/20261025_JasonMraz_SleepAllDay_MV_33s_v2.mp4
+  - mv_shine/20261025_Shine_俗_MV_21s_v2.mp4
+  - mv_tizzybac/20261025_TizzyBac_YoullSee_MV_59s.mp4
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, lyric-cut music video deliveries pass frame verification on first delivery and require no restage for cover inclusion or vertical sizing, with a window containing no such task treated as inconclusive rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: Three 2026-10-25 deliveries share one pipeline and the same failure mode. Jason Mraz Sleep All Day v1 showed horizontal strips, blurred bars of varying height and two near-verbatim cover segments (91300225), and v2 succeeded by generating natively vertical clips with no cover reference, candid angles and the same window, cuts and title, verified at 803 frames (1272f661). Shine 俗 required the same kind of v2 restage to Central and Canton Road luxury windows while keeping its measured 10.25 to 30.85 second window, cuts and title (55ebad41, 909ab8a5). Tizzy Bac You Will See was delivered from a measured 130.5 to 189.2 second window at 1408 frames (2c6b1c52). Skill search found no system skill covering lyric-window measurement, native vertical generation, cover handling, zoompan timestamp repair or frame verification, so codifying this tested method addresses the restage cause directly and distinguishes the default no-cover rule from an explicitly directed cover fusion.
+  review_after: 2026-11-24T12:53:32.423221+00:00
+  reviewed_at: 2026-10-25T12:53:32.423221+00:00
+  run_id: sirun_9d421e25cc43420481718ca48f6b51b0

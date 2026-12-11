@@ -1,0 +1,25 @@
+name: gogo_chuanhuo_listing
+title: GoGo chuanhuo listing
+description: List a GoGo supplier package as a local merchant product through verified binding and dry run checks.
+category: Travel and local plans
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:a599f9e9-4d70-4428-9f8f-2eed8a5c1334
+  - assistant-msg-9e959139
+  - assistant-msg-1190ac6b
+  - assistant-msg-1cb5245b
+  - assistant-msg-ad877869
+  - assistant-msg-41c6b888
+  - assistant-msg-5c4892b1
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, chuanhuo listing runs verify the supplier product before binding, create the new local number with the quote action, report the new number and detail before submit, and reuse the persistent server browser through CDP instead of exporting a session file.
+    window_days: 30
+  rationale: The current skill tells the next run to export a storage state file, but the 2026-12-02 evidence shows the backend rejects an exported session with a login environment changed popup and the session stays bound to the browser and device. The same window proved the persistent browser with CDP reuse, fixed the quote action that creates a new local number, and fixed the inline list flow with the Ext popup and dedicated status cell. Updating the managed skill replaces the dead export route and adds the two verified flows so future runs do not repeat the failed attempts.
+  needs_review: false
+  review_after: 2027-01-02T05:22:33.399565+00:00
+  reviewed_at: 2026-12-03T05:22:33.399565+00:00
+  run_id: sirun_94f57cb787dc4bc1811e6a0a4337e913

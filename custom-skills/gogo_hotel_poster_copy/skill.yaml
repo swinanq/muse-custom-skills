@@ -1,0 +1,21 @@
+name: gogo_hotel_poster_copy
+title: GoGo hotel poster and copy
+description: Make a verified hotel poster and promotion copy for one GoGo package after checking its live package detail.
+category: Travel and local plans
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-dd8296c9-702d-422c-a0fd-ae466cf25bcd
+  - f056fccd-a126-4fb4-bb4f-e196cf4d378d
+  - 726e40a9-3b9a-4b32-af1e-385eb897df82
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, GoGo poster and copy deliveries pass the live package detail check on first delivery with no placeholder price or missing blackout date requiring a rework, with a window containing no such task treated as inconclusive rather than success.
+    window_days: 30
+  needs_review: false
+  rationale: 'In the 2026-11-22 window a six poster and copy batch went out as v1 with two hard defects that only the live package detail check caught: package 51036383 carried market price 99999, a supplier placeholder rather than a real price, and package 51036387 omitted the December 24 to 25 blackout dates from both copy and poster, so v2 had to delete the placeholder price and add the blackout line and re-render. The assistant stated the lesson in the same conversation, to run the preflight check for validity, sell out cutoff, blackout dates and placeholder prices before making a cover or copy. No system or learned skill covers this check: skill search returned only hotel_booking for comparing and booking stays, social_publishing for generic approval and publishing, and advertising_campaigns for generic ads. Codifying the check as a reusable skill makes the one conversation commitment durable for future Muse takeovers of GoGo poster work.'
+  review_after: 2026-12-23T05:30:17.443694+00:00
+  reviewed_at: 2026-11-23T05:30:17.443694+00:00
+  run_id: sirun_5e260fac143f48e5b41e0e3604ae5e56

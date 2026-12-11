@@ -1,0 +1,21 @@
+name: gogo_wechat_publishing
+title: GoGo WeChat publishing
+description: Publish Qiyu player posts directly and save GoGo drafts through the server queue and split upload route.
+category: Travel and local plans
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-01a24fb9
+  - assistant-msg-01a24fbf
+  - MEMORY.md:GoGo多图草稿分图上传（2026-12-07验证）
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, multi image GoGo drafts save through the split upload route without a resend after a timeout, GoGo drafts are reported stored and not published, and Qiyu player posts publish once through the queue check with no rerun of a published folder.
+    window_days: 30
+  needs_review: false
+  rationale: The 2026-12-07 window shows two repeated failures with no skill covering them. A six image GoGo draft sent as one large base64 request hit Cloudflare 524 twice with no job id, and the verified fix was split upload of each image as draft_1.jpg to draft_6.jpg followed by the from-folder draft route, after which the draft was confirmed stored and not published (assistant-msg-01a24fb9, assistant-msg-01a24fbf, MEMORY.md GoGo多图草稿分图上传 2026-12-07验证). The same window corrected the account split twice, settling on Qiyu player auto direct publish every three hours and GoGo周边游 draft only stored by GrokBot on the user store draft command with one hotel merged into one multi image draft. Skill search for WeChat newspic draft publishing returned only gogo_dify_customer_service and the generic social_publishing skill, so no managed document carries this route, the split upload workaround, or the no resend rule. Codifying it as a distinct skill preserves the verified method for future Muse takeovers and GrokBot handoffs without changing the poster, Dify, or listing skills. The split upload and build steps are GrokBot actions after the user command, and Muse only hands off the steps and verifies the stored result.
+  review_after: 2027-01-07T05:24:32.352076+00:00
+  reviewed_at: 2026-12-08T05:24:32.352076+00:00
+  run_id: sirun_64219a2c6ba14da583811c7d26779f64
