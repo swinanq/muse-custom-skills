@@ -1,0 +1,19 @@
+name: gogo_douyin_operation
+title: GoGo Douyin operation
+description: Run the daily GoGo Douyin account check and post only when the installed CLI actually exposes the needed commands.
+category: Travel and local plans
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - cron:douyin-daily-post:731b8c1c-846a-49c2-b5d6-99c4123cc20c
+  - cron:douyin-daily-post:53fddc72-0153-4fde-82a9-73396102488f
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, Douyin daily runs check the installed command tree first, finish the read-only check without retrying absent publish comment or search commands, and do not repeat a pending user decision that was already presented.
+    window_days: 30
+  rationale: The daily Douyin run failed seven times in a row through 2026-12-13 because its instructions still tell the worker to publish, reply to comments and search with douyin-open-cli, while the installed 1.0.12 command tree only exposes auth, user favorites and video list or text, verified locally on 2026-12-14. Each run rediscovered the same missing commands, reported the day incomplete and repeated the same manual posting, waiting or enterprise certification choice the user had not answered. Skill search found no managed skill covering this route, only the generic social_publishing skill and the WeChat publishing skill. Codifying the preflight, the read only fallback and the GoGo copy and comment rules stops the repeated rediscovery without changing the WeChat route.
+  needs_review: false
+  review_after: 2027-01-13T00:00:00+00:00
+  reviewed_at: 2026-12-14T00:00:00+00:00
