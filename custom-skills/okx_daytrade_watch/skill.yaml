@@ -1,0 +1,23 @@
+name: okx_daytrade_watch
+title: OKX day trade watch
+description: Run the OKX day trade watch with net of fees sizing, client first market data and one whitelisted proxy failover per outage episode.
+category: Finance
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:f1d43975-8b2e-40e7-b56e-77bf51d6b8b1
+  - message:96325824-8767-4eee-ace7-100e64a363b3
+  - cron:daytrade-live-watch:44028c0e-f91e-49bc-9673-ed3f45d2b9ce
+  - cron:daytrade-live-watch:6eb0fee6-3d36-4c10-b571-d9739b813967
+  - cron:daytrade-live-watch:e8c88c1d-5bde-45d3-813b-578509a57f70
+  - cron:daytrade-live-watch:7608f7c3-6686-450b-9414-4c2f073d04c8
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, day trade watch runs fetch market data through the client route without a bare urllib 403 probe, every new order shows net take profit and net stop loss after fees within the current plan caps, and a proxy outage gets one whitelisted backup failover per episode with the broken configuration backed up and identical repeat failures logged rather than re-switched or re-reported, with a window containing no such run treated as inconclusive rather than success.
+    window_days: 30
+  rationale: 'On 2026-12-20 the user corrected day trade sizing after repeated small HYPE trades whose net take profit could not cover a few stop outs after fees, then set an aggressive plan that the assistant converted into a quality gate with notional reversed from planned net loss. The same day almost every watch run first probed the public API with bare urllib, drew a 403 for its default header, and recovered through OkxClient.public_get, while a proxy outage from the afternoon produced a long run of failed checks in which workers mostly refused to switch nodes until a late switch to the whitelisted backup restored the private API. Skill search found no trading watch skill, and the cron body carries the current plan numbers but not the data route or the failover protocol, so this skill codifies those methods while leaving plan values to the current user instruction and cron body.'
+  needs_review: false
+  review_after: 2027-01-21T00:00:00+00:00
+  reviewed_at: 2026-12-21T00:00:00+00:00

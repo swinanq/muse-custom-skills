@@ -1,6 +1,16 @@
 # GoGo Douyin operation
 
-## Check the installed CLI before you plan the day
+## Stay cancelled until official posting returns
+
+- Treat daily CLI auto posting as cancelled at the user order on 2026-12-17 and do not run a daily publish, comment or peer interaction round or send a daily not published report.
+
+- Check only on the weekly Monday morning support check whether the official CLI has restored publish or upload commands, and stay silent when it has not.
+
+- Notify the user only when publish or upload has actually returned in the installed command tree, and wait for the user to confirm before re-enabling any posting schedule.
+
+- Keep the preparation, copy, cover and comment rules below for that confirmed restart and for any post the user separately asks for.
+
+## Check the installed CLI first
 
 - Run `~/.local/bin/douyin-open-cli --help` and the help for each command group you plan to use before you promise a post, a comment reply or a peer interaction.
 
@@ -10,25 +20,21 @@
 
 - Recheck the help after any CLI update instead of assuming a missing command has returned.
 
-## Finish the read-only check when write commands are absent
+- Stop the weekly support check there when publish and upload are still absent, record it as checked and unavailable, and send no report for that no change result.
+
+- Do not install a third party tool or drive the account through another route to force a post out while the official commands are absent.
+
+## Prepare a confirmed restart or a requested post
 
 - Check login with `~/.local/bin/douyin-open-cli auth status` and run `~/.local/bin/douyin-open-cli video list` once, since that read renews an expired login when it can.
 
-- Note the newest own work, its date and any visible change worth reporting, and check it before preparing new copy so a repeated hotel does not go out twice.
+- Note the newest own work and its date, and check it before preparing new copy so a repeated hotel does not go out twice.
 
-- Check the server material queue at `/root/gogo/publish_queue/incoming/` once for new material and note whether today has anything ready to post.
+- Check the server material queue at `/root/gogo/publish_queue/incoming/` and note whether anything is ready to post.
 
-- Expect image posts on weekdays and video on Saturday and Sunday, with material made by GrokBot, and do not make the video yourself when a weekend slot has no material.
+- Expect image posts on weekdays and video on Saturday and Sunday once posting is confirmed again, with material made by GrokBot, and do not make the video yourself when a weekend slot has no material.
 
-- Stop there when publish, comment or search commands are absent and do not retry them, install a third party tool or drive the account through another route to force the post out.
-
-- Report the day as checked with posting unavailable through the CLI and name what you verified, rather than reporting the whole day as an unexplained failure.
-
-- Do not repeat a pending choice such as manual phone posting, waiting for the interface or enterprise certification when the user already has that choice and has not answered.
-
-- Raise that choice again only when something material changed, such as new material arriving, the CLI gaining the commands or the user asking for the state.
-
-## Post and reply only when the commands exist
+## Post and reply after commands return and the user confirms
 
 - Show the user the actual file, target account, final copy and cover and wait for confirmation before you upload or publish.
 
@@ -38,7 +44,7 @@
 
 - Reply to every comment with a natural variation of 私我哦 and do not answer price, availability or how to buy in the comment thread.
 
-- Leave private messages to the user on the phone when the CLI cannot read them and say so plainly in the report.
+- Leave private messages to the user on the phone when the CLI cannot read them and say so plainly when you report a requested post.
 
 - Move posted material out of the incoming queue only after the post is verified and leave failed material in place with the reason recorded.
 
@@ -50,4 +56,4 @@
 
 ## Alternatives for better results
 
-- Prepare the copy and cover choice while the CLI is read-only so a manual phone post or a restored interface can go out without redoing the work.
+- Judge restoration from the installed help output itself rather than a version number or release note, since only a listed publish or upload command lets a post go out.

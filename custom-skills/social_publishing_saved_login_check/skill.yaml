@@ -1,0 +1,24 @@
+name: social_publishing_saved_login_check
+title: Social publishing saved login check
+description: Verify a newly saved social account login is usable before recording it complete or scheduling approval checks and posts that depend on it.
+category: Communication
+include_in_prompt: false
+amends:
+  skill: social_publishing
+  reviewed_revision: 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - cron:salefeet-pawoo-approval-check:15b92b5f-b237-41e7-8568-222a3981ff10
+  - assistant-msg-911bf880-c676-6b80-d9ba-7a6ee88b3905
+  - cron:salefeet-pawoo-approval-check:0399e736-231f-4e3a-95bf-13ae7a7cf5df
+  - cron:salefeet-pawoo-approval-check:8327e9aa-aedc-40b4-a6ec-0cd8a3e26edb
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, every new social account login recorded as complete has a verified account identifier and a verified sign in route, no scheduled approval check or first post fails because the saved entry held a password alone, and no dependent scheduled check keeps firing while a re-save card is outstanding, with any run that does fire leaves that check verified paused rather than retained.
+    window_days: 30
+  rationale: A new Mastodon instance account approval check failed on 2026-12-16 and again on 2026-12-17 because the saved login held only a password with no account name or email, after a record had claimed the full login was saved, and an approval email still left profile setup and the first post blocked. On 2026-12-18 the check fired and failed again hours after a fresh re-save card was sent, showing that holding dependent work in words was not enough. It fired again on 2026-12-19 and the run report left the schedule retained, so a fired run must now pause the check in its handling turn and verify the paused state before ending quietly. The shipped social_publishing skill verifies a published post but says nothing about verifying a saved login before scheduled work depends on it, so this amendment adds identifier and sign in verification, the same turn re-save ask with the dependent check paused, and the rule that a missing public profile does not distinguish review from rejection.
+  needs_review: false
+  review_after: 2027-01-20T00:00:00+00:00
+  reviewed_at: 2026-12-20T00:00:00+00:00

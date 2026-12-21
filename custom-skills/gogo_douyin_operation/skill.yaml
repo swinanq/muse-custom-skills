@@ -1,6 +1,6 @@
 name: gogo_douyin_operation
 title: GoGo Douyin operation
-description: Run the daily GoGo Douyin account check and post only when the installed CLI actually exposes the needed commands.
+description: Keep GoGo Douyin CLI auto posting cancelled with a silent weekly support check, and post only after official commands return and the user confirms a restart.
 category: Travel and local plans
 include_in_prompt: false
 skill_improvement:
@@ -9,11 +9,13 @@ skill_improvement:
   evidence_handles:
   - cron:douyin-daily-post:731b8c1c-846a-49c2-b5d6-99c4123cc20c
   - cron:douyin-daily-post:53fddc72-0153-4fde-82a9-73396102488f
+  - cron:douyin-daily-post:a166e396-e3b2-43e8-b626-a468dbb853cc
+  - message:4f41eba3-3a02-4dab-bb89-35e5b2343526
   measurement:
     proxy_metric_id: objective_success_rate
-    success_criterion: In the window, Douyin daily runs check the installed command tree first, finish the read-only check without retrying absent publish comment or search commands, and do not repeat a pending user decision that was already presented.
+    success_criterion: In the window, no daily Douyin auto post or daily not published report runs, the weekly support check stays silent while publish and upload are absent, and a restored command tree is reported once with posting resumed only after user confirmation.
     window_days: 30
-  rationale: The daily Douyin run failed seven times in a row through 2026-12-13 because its instructions still tell the worker to publish, reply to comments and search with douyin-open-cli, while the installed 1.0.12 command tree only exposes auth, user favorites and video list or text, verified locally on 2026-12-14. Each run rediscovered the same missing commands, reported the day incomplete and repeated the same manual posting, waiting or enterprise certification choice the user had not answered. Skill search found no managed skill covering this route, only the generic social_publishing skill and the WeChat publishing skill. Codifying the preflight, the read only fallback and the GoGo copy and comment rules stops the repeated rediscovery without changing the WeChat route.
+  rationale: Repeated daily runs through 2026-12-17 rediscovered that douyin-open-cli 1.0.12 exposed no publish, upload, comment or search commands and reported the day unpublished, until the user cancelled CLI auto posting on 2026-12-17 and asked for notice only when official support returns. This skill keeps the silent weekly support check, the installed-help preflight, and the GoGo copy, cover and comment rules for a user-confirmed restart.
   needs_review: false
-  review_after: 2027-01-13T00:00:00+00:00
-  reviewed_at: 2026-12-14T00:00:00+00:00
+  review_after: 2027-01-17T00:00:00+00:00
+  reviewed_at: 2026-12-18T00:00:00+00:00

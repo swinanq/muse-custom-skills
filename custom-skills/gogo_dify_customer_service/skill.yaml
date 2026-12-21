@@ -14,12 +14,16 @@ skill_improvement:
   - assistant-msg-be5b8f7f
   - assistant-msg-9cc53721
   - assistant-msg-bde07224
+  - cron:dify-daily-optimize:1c87333a-3c18-4428-9528-3c0d8809ab10
+  - assistant-msg-c43baa0d-af29-bfde-a973-7a344cc48a11
+  - cron:dify-daily-optimize:7bdd16ae-7360-437f-b049-3371bd2c07f1
+  - assistant-msg-f720858c-d4c7-7a4b-6628-c3e891e5e7fa
   measurement:
     proxy_metric_id: objective_success_rate
-    success_criterion: Every Dify publish is followed by a full corpus API test on the published version, and follow ups keep the current hotel, multi room totals multiply, comparisons send both cards, and room type only utterances ask which hotel.
+    success_criterion: Every Dify publish is followed by a full corpus API test on the published version, and follow ups keep the current hotel, multi room totals multiply, comparisons send both cards, room type only utterances ask which hotel, a message naming two hotels searches each separately and lists both prices without a false delisting claim, a headcount only follow up is answered as a price question, a bare acknowledgement after a closed topic does not restart a hotel search, a paid guest asking about the reservation gets the booking SMS step with no sales card and no false booked assumption while refund messages stay unintercepted, and no publish is attempted while the longest branch exceeds 30 nodes.
     window_days: 30
-  rationale: Versions 48 to 53 fixed a room type only misclassification that needed a code node guard beyond the prompt, a real case replay that exposed multi room totals, single card comparisons, and lost follow up context from missing session variable write back, plus handoff lock narrowing, message id dedup, chronological alternative dates, and the concise answer only asked rule. The current skill covers the corpus and the published version test but does not carry these verified rules, so the next fix would rediscover them. This update adds the rules to the managed skill in the sections that already govern reply rules, logic fixes, and pause resume.
+  rationale: Real guest replays exposed the failure modes this skill guards against. A room type only utterance needed a code node guard beyond the prompt, multi room totals and single card comparisons were wrong, follow up context was lost without session variable write back, one message naming two hotels returned an empty combined search and a false delisting claim, a headcount only follow up was mishandled, and a bare acknowledgement after an unbooked refund restarted a hotel search. A prepared fix for that last case validated and synced as a draft on 2026-12-18 but publish was rejected twice because the longest branch held 32 nodes against a 30 node limit, leaving production unchanged. On 2026-12-19 a paid guest asking about the reservation was sent another sales card and a false booked assumption went uncorrected, and a narrow server side fixed rule with refunds excluded replayed 10 of 10 while Dify publish stayed blocked, without a real guest retest. The skill therefore carries the corpus cases, the reply and logic rules, a branch length preflight, and the narrow server side route while publish is blocked so the next fix does not rediscover them.
   needs_review: false
-  review_after: 2027-01-02T05:22:33.399565+00:00
-  reviewed_at: 2026-12-03T05:22:33.399565+00:00
+  review_after: 2027-01-20T00:00:00+00:00
+  reviewed_at: 2026-12-20T00:00:00+00:00
   run_id: sirun_94f57cb787dc4bc1811e6a0a4337e913

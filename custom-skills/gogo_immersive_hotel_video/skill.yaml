@@ -1,0 +1,24 @@
+name: gogo_immersive_hotel_video
+title: GoGo immersive hotel video
+description: Make a commissioned GoGo immersive hotel video set with real footage screening, a room package cover and publish copy.
+category: Travel and local plans
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:b3d2f4ed-2ddd-4bf5-bff5-eb351c3bc1fd
+  - message:467d4402-bea9-4d1d-9aea-abf409dcb20d
+  - message:38651e7b-215f-4fc7-bbf4-2ef6af239f38
+  - message:c8fb633d-9b01-4fa1-a404-c2644ba7bdd3
+  - message:5cc8321d-1967-4b9a-968c-5bbd2851059c
+  - message:6759effd-1fb9-44f2-a809-c84ac242f49b
+  - message:10900d60-d8cd-45bc-80c3-7fac108e7a1a
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, commissioned immersive hotel sets arrive as video plus 1080 by 1440 room package cover plus copy, use only live on sale packages and two or three verified real scenes, contain no CGI or effect segment claimed as real, export at 1080 by 1920 with per video centre text, and stop resubmitting after two generation failures in favour of a labelled real material draft, with a window containing no such task treated as inconclusive rather than success.
+    window_days: 30
+  rationale: 'On 2026-12-19 the user commissioned immersive GoGo hotel videos and corrected the method step by step across five hotels. The first cut was 720 by 1280 until the user asked for publish size and settled on Douyin, centre text had to stay mid video with a per video design rather than a fixed template, scenes had to follow real hotel features in two or three audience matched scenes, and copy plus a room package cover had to arrive with each video. Video generation then failed repeatedly as busy or server failed across several resubmissions of the same family spec, until an official photo cut was delivered as a draft. An official promo cut was also delivered as all real while it contained a CGI whale the user spotted, and only a second by second rescreen removed every remnant. Skill search found only the poster copy skill, the Douyin operation skill and the lyric cut music video skill, none of which covers real footage screening, generation failure fallback or the video cover copy set, so this distinct skill codifies the settled method while keeping routine video with its usual maker.'
+  needs_review: false
+  review_after: 2027-01-20T00:00:00+00:00
+  reviewed_at: 2026-12-20T00:00:00+00:00

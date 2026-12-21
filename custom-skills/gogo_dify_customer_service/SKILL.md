@@ -12,13 +12,25 @@
 
 - Build the test corpus from real customer questions in the server logs and the Dify logs and the WeChat logs before you change the workflow again.
 
-- Include relative dates and abbreviations and policy questions and multi-turn questions and hotel switches and room availability and surcharge and comparison and typo cases in the corpus.
+- Include relative dates and abbreviations and policy questions and multi-turn questions and hotel switches and room availability and surcharge and comparison and typo cases in the corpus, plus one message that names two hotels at once, a follow up that only updates the headcount, a bare acknowledgement after a closed topic such as an unbooked refund, and a paid guest asking about the reservation or assuming it is already booked.
 
 - Do not import CrossWOZ as a drop in test set because it is simulated role play for ordinary Beijing hotel booking and it does not cover package tiers and room availability and surcharge.
 
 - Run the whole corpus against the published version before you fix anything and fix the failures by frequency and then run the whole corpus again to check for regressions.
 
 - Report the corpus pass count and the failures by frequency with every change and do not publish a fix that only passes the one case that prompted it.
+
+## Check the branch length before you publish
+
+- Count the nodes on the longest workflow branch before you sync or publish a fix, because Dify rejects a publish when one branch holds more than 30 nodes even when validation and draft sync pass.
+
+- Slim the longest branch to 30 nodes or fewer first when it is over the limit, by merging or removing redundant nodes on that chain, and do not add new nodes to a chain that is already at the limit.
+
+- Treat a prepared and validated fix as not live until publish succeeds and the published version replay passes, and report it that way instead of as a completed repair.
+
+- When publish is rejected for the node limit, restore the draft to match production, keep production serving, and do not retry the same publish unchanged.
+
+- When the node limit blocks a narrow urgent reply fix, a fixed server side rule for that one intent can serve while branch slimming waits, provided its replay covers the neighbouring intents it must not intercept and the result is reported as not yet retested by a real guest.
 
 ## Verify the published version, not only preview
 
@@ -60,6 +72,10 @@
 
 - Guard the keyword extraction with a code rule for a room type only utterance because a prompt rule alone still let an empty keyword reach the search call and fail.
 
+- Split the search keywords when one message names two hotels and search each hotel on its own, with the core scenic area name taking priority, because one combined search returned nothing and the reply wrongly said the packages may be delisted.
+
+- Never tell a customer a package may be delisted from an empty combined search alone, and recheck each named hotel separately before you say anything about delisting.
+
 ## Use the durable reply rules
 
 - Address the customer as 您 in every reply and never use 你.
@@ -86,6 +102,16 @@
 
 - When a customer asks for another date because the first date has no room, list the alternative dates in chronological order.
 
+- When a customer names two hotels in one message, list the live price for each hotel and ask which one they want to look at first, then search by that hotel name on the follow up instead of carrying the combined keyword forward.
+
+- Echo the headcount back when you ask for the stay date, and treat a follow up that only updates the headcount as a price question for the current hotel rather than ignoring it or asking which hotel they mean.
+
+- Treat a bare acknowledgement such as 好的 after a closed topic, including an unbooked refund, as closing the exchange with a brief acknowledgement, and do not ask which hotel they mean or restart a hotel search from it.
+
+- When a guest says they have paid and asks about the reservation, has not received the booking details, or assumes the stay is already booked, do not send another sales card, correct the assumption plainly, and explain the booking SMS step that confirms the date and room type.
+
+- Keep refund messages out of that post payment reservation rule so a refund request still reaches the refund handling instead of the booking SMS reply.
+
 ## Do not guess from a screenshot
 
 - When a customer sends a screenshot or another image, do not answer the package tier or the inclusions from the image because the service does not store an image URL for it.
@@ -110,7 +136,7 @@
 
 ## Test it yourself end to end, then show the user a screenshot
 
-- After any fix, run the full conversation yourself in Dify preview and then on the published version through the API, with varied scenarios and hotel switches, before asking the user to test.
+- After any fix, run the full conversation yourself in Dify preview with varied scenarios and hotel switches, then complete the published version check above before asking the user to test.
 
 - Test the WeChat path separately with a real WeChat message POST that carries query parameters, because a simulation without query parameters passed while real WeChat messages were blocked.
 
